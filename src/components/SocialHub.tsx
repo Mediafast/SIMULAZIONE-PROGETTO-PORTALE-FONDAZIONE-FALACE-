@@ -486,15 +486,43 @@ export default function SocialHub({ onGoToDeposit }: SocialHubProps) {
   }, [visitorAccessCount]);
 
   // Post creator form state
-  const [newPostTitle, setNewPostTitle] = useState('');
-  const [newPostDesc, setNewPostDesc] = useState('');
-  const [newPostTech, setNewPostTech] = useState('');
-  const [newPostSection, setNewPostSection] = useState('A');
-  const [newPostSubsection, setNewPostSubsection] = useState('A1');
+  const [newPostTitle, setNewPostTitle] = useState(() => {
+    return localStorage.getItem('aic_draft_newPostTitle') || '';
+  });
+  const [newPostDesc, setNewPostDesc] = useState(() => {
+    return localStorage.getItem('aic_draft_newPostDesc') || '';
+  });
+  const [newPostTech, setNewPostTech] = useState(() => {
+    return localStorage.getItem('aic_draft_newPostTech') || '';
+  });
+  const [newPostSection, setNewPostSection] = useState(() => {
+    return localStorage.getItem('aic_draft_newPostSection') || 'A';
+  });
+  const [newPostSubsection, setNewPostSubsection] = useState(() => {
+    return localStorage.getItem('aic_draft_newPostSubsection') || 'A1';
+  });
   const [selectedPresetImage, setSelectedPresetImage] = useState<string>(ARTWORK_PRESETS[0]);
   const [uploadedFileName, setUploadedFileName] = useState<string | null>(null);
   const [isDragging, setIsDragging] = useState(false);
   const [postSuccess, setPostSuccess] = useState<string | null>(null);
+
+  // Auto-Save handler for writing local drafts on global trigger
+  useEffect(() => {
+    const handleGlobalAutoSave = () => {
+      if (newPostTitle || newPostDesc || newPostTech) {
+        localStorage.setItem('aic_draft_newPostTitle', newPostTitle);
+        localStorage.setItem('aic_draft_newPostDesc', newPostDesc);
+        localStorage.setItem('aic_draft_newPostTech', newPostTech);
+        localStorage.setItem('aic_draft_newPostSection', newPostSection);
+        localStorage.setItem('aic_draft_newPostSubsection', newPostSubsection);
+      }
+    };
+
+    window.addEventListener('aic-trigger-autosave', handleGlobalAutoSave);
+    return () => {
+      window.removeEventListener('aic-trigger-autosave', handleGlobalAutoSave);
+    };
+  }, [newPostTitle, newPostDesc, newPostTech, newPostSection, newPostSubsection]);
 
   // Comment input state dictionary mapped by post ID
   const [commentInputs, setCommentInputs] = useState<{ [postId: string]: string }>({});
@@ -641,6 +669,11 @@ export default function SocialHub({ onGoToDeposit }: SocialHubProps) {
     setPosts([newPost, ...posts]);
     setPostSuccess(`Opera pubblicata con successo nella bacheca social!`);
     
+    // Clear autosave drafts on successful publish
+    localStorage.removeItem('aic_draft_newPostTitle');
+    localStorage.removeItem('aic_draft_newPostDesc');
+    localStorage.removeItem('aic_draft_newPostTech');
+
     setNewPostTitle('');
     setNewPostDesc('');
     setNewPostTech('');

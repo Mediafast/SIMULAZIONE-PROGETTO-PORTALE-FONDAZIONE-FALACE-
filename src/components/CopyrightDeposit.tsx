@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { CreditCard, ShieldAlert, Award, Heart, Shield, ShieldCheck, Landmark, Flame, CheckCircle, FileText, Printer, Sparkles, HelpCircle, Coins, Briefcase } from 'lucide-react';
 
 const DEPOSIT_SECTIONS = [
@@ -62,18 +62,44 @@ export default function CopyrightDeposit() {
   const [donorsCount, setDonorsCount] = useState(3840);
 
   // checkout form state
-  const [selectedPlan, setSelectedPlan] = useState<'accessi' | 'annuale' | 'sostenitore' | null>(null);
-  const [formData, setFormData] = useState({
-    fullName: '',
-    email: '',
-    workTitle: '',
-    selectedSection: 'A',
-    selectedSubsection: 'A1',
-    cardNumber: '4242 •••• •••• 4242',
-    notes: ''
+  const [selectedPlan, setSelectedPlan] = useState<'accessi' | 'annuale' | 'sostenitore' | null>(() => {
+    return (localStorage.getItem('aic_draft_deposit_selectedPlan') as any) || null;
+  });
+  const [formData, setFormData] = useState(() => {
+    const saved = localStorage.getItem('aic_draft_deposit_form');
+    if (saved) {
+      try {
+        return JSON.parse(saved);
+      } catch (e) {}
+    }
+    return {
+      fullName: '',
+      email: '',
+      workTitle: '',
+      selectedSection: 'A',
+      selectedSubsection: 'A1',
+      cardNumber: '4242 •••• •••• 4242',
+      notes: ''
+    };
   });
   const [paymentComplete, setPaymentComplete] = useState<boolean>(false);
   const [generatedReceipt, setGeneratedReceipt] = useState<any | null>(null);
+
+  // Auto-save listener on trigger
+  useEffect(() => {
+    const handleGlobalAutoSave = () => {
+      if (formData.fullName || formData.email || formData.workTitle || selectedPlan) {
+        localStorage.setItem('aic_draft_deposit_form', JSON.stringify(formData));
+        if (selectedPlan) {
+          localStorage.setItem('aic_draft_deposit_selectedPlan', selectedPlan);
+        }
+      }
+    };
+    window.addEventListener('aic-trigger-autosave', handleGlobalAutoSave);
+    return () => {
+      window.removeEventListener('aic-trigger-autosave', handleGlobalAutoSave);
+    };
+  }, [formData, selectedPlan]);
 
   // Grant matcher wizard state
   const [grantSector, setGrantSector] = useState<'arte' | 'digital' | 'libri' | 'wellness'>('arte');
@@ -107,6 +133,11 @@ export default function CopyrightDeposit() {
     setTimeout(() => {
       setGeneratedReceipt(mockReceipt);
       setPaymentComplete(true);
+      
+      // Clear drafts on successful payment
+      localStorage.removeItem('aic_draft_deposit_form');
+      localStorage.removeItem('aic_draft_deposit_selectedPlan');
+
       setCurrentFunding(prev => prev + price);
       setDonorsCount(prev => prev + 1);
     }, 1200);

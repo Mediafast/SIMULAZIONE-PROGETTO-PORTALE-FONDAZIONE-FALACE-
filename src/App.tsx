@@ -33,6 +33,7 @@ import AicChatAdvisor from './components/AicChatAdvisor';
 import SocialHub, { INITIAL_CREATORS, SECTION_LITERALS, SUBSECTION_LITERALS } from './components/SocialHub';
 import PoloMuseale from './components/PoloMuseale';
 import DipartimentiAIC from './components/DipartimentiAIC';
+import AutoSaveManager from './components/AutoSaveManager';
 
 import { triggerXMLDownload, generateXMLContent } from './utils/xmlExporter';
 
@@ -225,6 +226,7 @@ export default function App() {
 
           {/* AI Advisor Badge Action & Clock details */}
           <div className="hidden md:flex items-center gap-3">
+            <AutoSaveManager />
             <div className="text-right font-mono text-[9px] text-slate-400 leading-none">
               <span>Sincronizzato</span>
               <span className="block text-slate-800 font-bold mt-0.5">{currentTime}</span>

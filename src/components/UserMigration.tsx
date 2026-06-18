@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Users, Search, RefreshCw, CheckCircle2, Globe, Sparkles, Mail, Send } from 'lucide-react';
 import { MigrationClaim } from '../types';
 
@@ -22,15 +22,36 @@ export default function UserMigration() {
   const [searchResults, setSearchResults] = useState<MigrationClaim[] | null>(null);
   
   // Custom Claim Form State
-  const [claimForm, setClaimForm] = useState({
-    name: '',
-    email: '',
-    platform: 'NING' as 'NING' | 'Facebook' | 'Instagram' | 'YouTube' | 'Other',
-    oldUsername: '',
-    message: ''
+  const [claimForm, setClaimForm] = useState(() => {
+    const saved = localStorage.getItem('aic_draft_migration_form');
+    if (saved) {
+      try {
+        return JSON.parse(saved);
+      } catch (e) {}
+    }
+    return {
+      name: '',
+      email: '',
+      platform: 'NING' as 'NING' | 'Facebook' | 'Instagram' | 'YouTube' | 'Other',
+      oldUsername: '',
+      message: ''
+    };
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [claimSuccess, setClaimSuccess] = useState<string | null>(null);
+
+  // Auto-save trigger listener
+  useEffect(() => {
+    const handleGlobalAutoSave = () => {
+      if (claimForm.name || claimForm.email || claimForm.oldUsername || claimForm.message) {
+        localStorage.setItem('aic_draft_migration_form', JSON.stringify(claimForm));
+      }
+    };
+    window.addEventListener('aic-trigger-autosave', handleGlobalAutoSave);
+    return () => {
+      window.removeEventListener('aic-trigger-autosave', handleGlobalAutoSave);
+    };
+  }, [claimForm]);
 
   // Global counts starting points
   const [stats, setStats] = useState({
@@ -80,6 +101,10 @@ export default function UserMigration() {
     setTimeout(() => {
       setIsSubmitting(false);
       setClaimSuccess(`Grazie ${claimForm.name}! La tua richiesta per l'account "${claimForm.oldUsername}" è stata inserita nel processo di migrazione. Riceverai un'email di conferma per l'unione dei profili.`);
+      
+      // Clear drafts on successful submission
+      localStorage.removeItem('aic_draft_migration_form');
+
       setClaimForm({ name: '', email: '', platform: 'NING', oldUsername: '', message: '' });
       
       // Increment active counter
