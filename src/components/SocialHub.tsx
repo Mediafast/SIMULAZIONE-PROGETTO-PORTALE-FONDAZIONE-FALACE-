@@ -485,6 +485,37 @@ export default function SocialHub({ onGoToDeposit }: SocialHubProps) {
     localStorage.setItem('aic_visitor_access_count', String(visitorAccessCount));
   }, [visitorAccessCount]);
 
+  // Listen for global auth updates (registration or sign-in in UserProfileManager)
+  useEffect(() => {
+    const handleGlobalAuthSync = (e: Event) => {
+      const customEvent = e as CustomEvent;
+      const syncedUser = customEvent.detail;
+      if (syncedUser) {
+        setCurrentUser(syncedUser);
+        setIsRegistered(true);
+        if (syncedUser.type === 'visitatore') {
+          setVisitorPassword(syncedUser.academicToken || '');
+          setVisitorAccessCount(100);
+        }
+      } else {
+        setIsRegistered(false);
+        setCurrentUser({
+          fullName: '',
+          email: '',
+          selectedSection: 'A',
+          selectedSubsection: 'A1',
+          avatarUrl: "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=150&q=80",
+          type: 'autore'
+        });
+      }
+    };
+
+    window.addEventListener('aic-auth-sync', handleGlobalAuthSync);
+    return () => {
+      window.removeEventListener('aic-auth-sync', handleGlobalAuthSync);
+    };
+  }, []);
+
   // Post creator form state
   const [newPostTitle, setNewPostTitle] = useState(() => {
     return localStorage.getItem('aic_draft_newPostTitle') || '';

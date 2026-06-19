@@ -20,7 +20,8 @@ import {
   Menu,
   X,
   MessageSquare,
-  FileCode
+  FileCode,
+  User
 } from 'lucide-react';
 
 // Import our modular components
@@ -34,11 +35,12 @@ import SocialHub, { INITIAL_CREATORS, SECTION_LITERALS, SUBSECTION_LITERALS } fr
 import PoloMuseale from './components/PoloMuseale';
 import DipartimentiAIC from './components/DipartimentiAIC';
 import AutoSaveManager from './components/AutoSaveManager';
+import UserProfileManager from './components/UserProfileManager';
 
 import { triggerXMLDownload, generateXMLContent } from './utils/xmlExporter';
 
 export default function App() {
-  const [activeTab, setActiveTab] = useState<'home' | 'museum' | 'departments' | 'migration' | 'crowdfunding' | 'presentation' | 'ethics' | 'advisor'>('home');
+  const [activeTab, setActiveTab] = useState<'home' | 'museum' | 'departments' | 'migration' | 'crowdfunding' | 'presentation' | 'ethics' | 'advisor' | 'account'>('home');
   const [currentTime, setCurrentTime] = useState<string>('');
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
@@ -222,6 +224,12 @@ export default function App() {
             >
               Codice Etico
             </button>
+            <button
+              onClick={() => navigateTo('account')}
+              className={`px-3 py-2 rounded-xl transition-all ${activeTab === 'account' ? 'text-blue-600 bg-blue-50/50 font-bold' : 'text-slate-500 hover:text-slate-800'}`}
+            >
+              Gestione Account
+            </button>
           </nav>
 
           {/* AI Advisor Badge Action & Clock details */}
@@ -294,6 +302,12 @@ export default function App() {
               className={`w-full text-left p-3 rounded-2xl text-xs uppercase font-bold tracking-wider ${activeTab === 'ethics' ? 'bg-blue-600 text-white' : 'text-slate-600'}`}
             >
               Statuto & Codice Etico
+            </button>
+            <button
+              onClick={() => navigateTo('account')}
+              className={`w-full text-left p-3 rounded-2xl text-xs uppercase font-bold tracking-wider ${activeTab === 'account' ? 'bg-blue-600 text-white' : 'text-slate-600'}`}
+            >
+              Gestione Account
             </button>
             <button
               onClick={() => navigateTo('advisor')}
@@ -382,6 +396,13 @@ export default function App() {
             </div>
             
             <AicChatAdvisor />
+          </div>
+        )}
+
+        {/* Account management and profiles dashboard */}
+        {activeTab === 'account' && (
+          <div className="animate-fadeIn max-w-4xl mx-auto">
+            <UserProfileManager />
           </div>
         )}
 
