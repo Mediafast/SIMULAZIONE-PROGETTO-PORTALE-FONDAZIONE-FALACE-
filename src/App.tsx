@@ -36,11 +36,12 @@ import PoloMuseale from './components/PoloMuseale';
 import DipartimentiAIC from './components/DipartimentiAIC';
 import AutoSaveManager from './components/AutoSaveManager';
 import UserProfileManager from './components/UserProfileManager';
+import IlProgetto from './components/IlProgetto';
 
 import { triggerXMLDownload, generateXMLContent } from './utils/xmlExporter';
 
 export default function App() {
-  const [activeTab, setActiveTab] = useState<'home' | 'museum' | 'departments' | 'migration' | 'crowdfunding' | 'presentation' | 'ethics' | 'advisor' | 'account'>('home');
+  const [activeTab, setActiveTab] = useState<'home' | 'project' | 'museum' | 'departments' | 'migration' | 'crowdfunding' | 'presentation' | 'ethics' | 'advisor' | 'account'>('home');
   const [currentTime, setCurrentTime] = useState<string>('');
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
@@ -163,7 +164,7 @@ export default function App() {
             onClick={() => navigateTo('home')} 
             className="flex items-center gap-3 cursor-pointer group active:scale-95 transition-transform"
           >
-            <div className="relative w-10 h-10 rounded-full bg-blue-50 flex items-center justify-center border border-blue-200/50 group-hover:border-blue-400 group-hover:shadow-[0_0_15px_rgba(59,130,246,0.15)] transition-all">
+            <div className="relative w-10 h-10 rounded-full bg-slate-100 flex items-center justify-center border border-slate-200 group-hover:border-slate-400 group-hover:shadow-[0_0_15px_rgba(100,116,139,0.15)] transition-all">
               {/* Chemical sign for Gold (☉ - circle with dot) with alchemy gold texturing */}
               <svg viewBox="0 0 100 100" className="w-6 h-6 text-yellow-600">
                 <circle cx="50" cy="50" r="42" fill="none" stroke="#d4af37" strokeWidth="6" />
@@ -171,11 +172,14 @@ export default function App() {
               </svg>
             </div>
             <div>
-              <span className="text-sm font-display font-bold text-slate-900 block uppercase tracking-wider">
+              <span className="text-sm font-display font-bold text-slate-900 block uppercase tracking-wider leading-none">
                 HUMANA HUB AIC
               </span>
-              <span className="text-[10px] text-yellow-600 font-mono tracking-widest block uppercase font-bold">
+              <span className="text-[10px] text-yellow-600 font-mono tracking-widest block uppercase font-bold leading-none mt-0.5">
                 Fondazione Falace
+              </span>
+              <span className="text-[8px] text-slate-500 font-mono block uppercase font-bold leading-none mt-0.5">
+                delle Attività Intellettive Creative
               </span>
             </div>
           </div>
@@ -184,49 +188,49 @@ export default function App() {
           <nav className="hidden lg:flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider">
             <button
               onClick={() => navigateTo('home')}
-              className={`px-3 py-2 rounded-xl transition-all ${activeTab === 'home' ? 'text-blue-600 bg-blue-50/50 font-bold' : 'text-slate-500 hover:text-slate-800'}`}
+              className={`px-3 py-2 rounded-xl transition-all ${activeTab === 'home' ? 'text-slate-900 bg-slate-100 font-bold' : 'text-slate-500 hover:text-slate-800'}`}
             >
               Bacheca Social
             </button>
             <button
+              onClick={() => navigateTo('project')}
+              className={`px-3 py-2 rounded-xl transition-all ${activeTab === 'project' ? 'text-slate-900 bg-slate-100 font-bold' : 'text-slate-500 hover:text-slate-800'}`}
+            >
+              Il Progetto
+            </button>
+            <button
               onClick={() => navigateTo('museum')}
-              className={`px-3 py-2 rounded-xl transition-all ${activeTab === 'museum' ? 'text-blue-600 bg-blue-50/50 font-bold' : 'text-slate-500 hover:text-slate-800'}`}
+              className={`px-3 py-2 rounded-xl transition-all ${activeTab === 'museum' ? 'text-slate-900 bg-slate-100 font-bold' : 'text-slate-500 hover:text-slate-800'}`}
             >
               Polo Museale
             </button>
             <button
-              onClick={() => navigateTo('departments')}
-              className={`px-3 py-2 rounded-xl transition-all ${activeTab === 'departments' ? 'text-blue-600 bg-blue-50/50 font-bold' : 'text-slate-500 hover:text-slate-800'}`}
-            >
-              Dipartimenti (A-H)
-            </button>
-            <button
               onClick={() => navigateTo('migration')}
-              className={`px-3 py-2 rounded-xl transition-all ${activeTab === 'migration' ? 'text-blue-600 bg-blue-50/50 font-bold' : 'text-slate-500 hover:text-slate-800'}`}
+              className={`px-3 py-2 rounded-xl transition-all ${activeTab === 'migration' ? 'text-slate-900 bg-slate-100 font-bold' : 'text-slate-500 hover:text-slate-800'}`}
             >
               Migrazione Utenti
             </button>
             <button
               onClick={() => navigateTo('crowdfunding')}
-              className={`px-3 py-2 rounded-xl transition-all ${activeTab === 'crowdfunding' ? 'text-blue-600 bg-blue-50/50 font-bold' : 'text-slate-500 hover:text-slate-800'}`}
+              className={`px-3 py-2 rounded-xl transition-all ${activeTab === 'crowdfunding' ? 'text-slate-900 bg-slate-100 font-bold' : 'text-slate-500 hover:text-slate-800'}`}
             >
               Tutela d'Autore & Bandi
             </button>
             <button
               onClick={() => navigateTo('presentation')}
-              className={`px-3 py-2 rounded-xl transition-all ${activeTab === 'presentation' ? 'text-blue-600 bg-blue-50/50 font-bold' : 'text-slate-500 hover:text-slate-800'}`}
+              className={`px-3 py-2 rounded-xl transition-all ${activeTab === 'presentation' ? 'text-slate-900 bg-slate-100 font-bold' : 'text-slate-500 hover:text-slate-800'}`}
             >
               Presentazione & Statuto
             </button>
             <button
               onClick={() => navigateTo('ethics')}
-              className={`px-3 py-2 rounded-xl transition-all ${activeTab === 'ethics' ? 'text-blue-600 bg-blue-50/50 font-bold' : 'text-slate-500 hover:text-slate-800'}`}
+              className={`px-3 py-2 rounded-xl transition-all ${activeTab === 'ethics' ? 'text-slate-900 bg-slate-100 font-bold' : 'text-slate-500 hover:text-slate-800'}`}
             >
               Codice Etico
             </button>
             <button
               onClick={() => navigateTo('account')}
-              className={`px-3 py-2 rounded-xl transition-all ${activeTab === 'account' ? 'text-blue-600 bg-blue-50/50 font-bold' : 'text-slate-500 hover:text-slate-800'}`}
+              className={`px-3 py-2 rounded-xl transition-all ${activeTab === 'account' ? 'text-slate-900 bg-slate-100 font-bold' : 'text-slate-500 hover:text-slate-800'}`}
             >
               Gestione Account
             </button>
@@ -268,16 +272,16 @@ export default function App() {
               Bacheca Sociale
             </button>
             <button
+              onClick={() => navigateTo('project')}
+              className={`w-full text-left p-3 rounded-2xl text-xs uppercase font-bold tracking-wider ${activeTab === 'project' ? 'bg-blue-600 text-white' : 'text-slate-600'}`}
+            >
+              Il Progetto: Servizi Culturali
+            </button>
+            <button
               onClick={() => navigateTo('museum')}
               className={`w-full text-left p-3 rounded-2xl text-xs uppercase font-bold tracking-wider ${activeTab === 'museum' ? 'bg-blue-600 text-white' : 'text-slate-600'}`}
             >
               Polo Museale dell'Arte & Scienza
-            </button>
-            <button
-              onClick={() => navigateTo('departments')}
-              className={`w-full text-left p-3 rounded-2xl text-xs uppercase font-bold tracking-wider ${activeTab === 'departments' ? 'bg-blue-600 text-white' : 'text-slate-600'}`}
-            >
-              Dipartimenti AIC (A-H)
             </button>
             <button
               onClick={() => navigateTo('migration')}
@@ -311,7 +315,7 @@ export default function App() {
             </button>
             <button
               onClick={() => navigateTo('advisor')}
-              className={`w-full text-left p-3 rounded-2xl text-xs uppercase font-bold tracking-wider flex items-center gap-1.5 ${activeTab === 'advisor' ? 'bg-blue-600 text-white' : 'bg-blue-50 text-blue-600'}`}
+              className={`w-full text-left p-3 rounded-2xl text-xs uppercase font-bold tracking-wider flex items-center gap-1.5 ${activeTab === 'advisor' ? 'bg-blue-600 text-white' : 'bg-slate-100 text-slate-700 border border-slate-200'}`}
             >
               <Bot size={14} />
               Consulenza AI Sincrona
@@ -321,7 +325,17 @@ export default function App() {
       </header>
 
       {/* Main Content Sections Section-by-Section */}
-      <main className="flex-1 w-full max-w-7xl mx-auto px-4 py-8 relative">
+      <main className="flex-1 w-full max-w-7xl mx-auto px-4 py-8 relative space-y-8">
+
+        {/* Global Prominent Simulation Disclaimer Banner */}
+        <div className="w-full bg-blue-600 border border-blue-500 p-5 rounded-[2rem] text-center space-y-2 shadow-sm animate-fadeIn" id="global-simulation-disclaimer-banner">
+          <span className="inline-block px-3 py-1 bg-white text-blue-700 rounded-lg text-xs font-mono uppercase tracking-wider font-black">
+            MODELLO DIMOSTRATIVO SIMULATO
+          </span>
+          <h2 className="text-sm sm:text-base lg:text-lg font-display font-black uppercase text-white tracking-wide">
+            PROGETTO SIMULATIVO DEL PORTALE DELLA FONDAZIONE FALACE
+          </h2>
+        </div>
 
         {/* Social Hub view */}
         {activeTab === 'home' && (
@@ -330,17 +344,17 @@ export default function App() {
           </div>
         )}
 
+        {/* Il Progetto view */}
+        {activeTab === 'project' && (
+          <div className="animate-fadeIn">
+            <IlProgetto />
+          </div>
+        )}
+
         {/* Polo Museale view */}
         {activeTab === 'museum' && (
           <div className="animate-fadeIn">
             <PoloMuseale />
-          </div>
-        )}
-
-        {/* Dipartimenti AIC A-H view */}
-        {activeTab === 'departments' && (
-          <div className="animate-fadeIn">
-            <DipartimentiAIC />
           </div>
         )}
 
@@ -384,7 +398,7 @@ export default function App() {
         {activeTab === 'advisor' && (
           <div className="max-w-3xl mx-auto space-y-6 animate-fadeIn">
             <div className="text-center">
-              <span className="px-3 py-1 bg-blue-50 text-blue-600 border border-blue-100 text-xs rounded-full font-mono uppercase tracking-widest font-bold inline-block">
+              <span className="px-3 py-1 bg-slate-100 text-slate-800 border border-slate-200 text-xs rounded-full font-mono uppercase tracking-widest font-bold inline-block">
                 Assistenza telematica interattiva
               </span>
               <h2 className="text-3xl font-display font-medium text-slate-950 tracking-tight mt-3">
@@ -411,20 +425,15 @@ export default function App() {
       {/* Footer (Feng Shui rounded border accents, clear human label credentials, light bright theme) */}
       <footer className="w-full max-w-7xl mx-auto px-4 pb-6 mt-12 z-10" id="portal-global-footer">
         <div className="p-6 bg-white border border-slate-200 rounded-[2rem] text-center space-y-4 shadow-xs">
-          <p className="text-xs text-slate-500 leading-normal font-mono">
-            © 2005 - 2026 <strong>FONDAZIONE FALACE DELLE ATTIVITÀ INTELLETTIVE CREATIVE</strong>. Tutti i diritti riservati.
+          <p className="text-xs text-slate-600 max-w-3xl mx-auto leading-relaxed font-sans">
+            HUMANA HUB AIC è l’infrastruttura ufficiale per la digitalizzazione dei servizi culturali previsti dallo Statuto della Fondazione Falace. Primo portale al mondo dedicato esclusivamente alla tutela, validazione e promozione delle Attività Intellettive Creative (AIC) – Arte e Scienza.
           </p>
           <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5 text-[10px] font-mono text-slate-400 uppercase font-bold">
             <span>HUMANA HUB AIC 2026</span>
-            <span>•</span>
-            <span>Patrimonio 41+ Libri ISBN</span>
-            <span>•</span>
-            <span>Archivio CERN-Zenodo</span>
-            <span>•</span>
-            <span>Classic Non-ETS Foundation</span>
-            <span>•</span>
-            <span className="text-yellow-600 font-semibold">Simmetria Feng Shui</span>
           </div>
+          <p className="text-xs text-slate-500 leading-normal font-mono pt-2 border-t border-slate-100">
+            © 2005 - 2026 <strong>FONDAZIONE FALACE DELLE ATTIVITÀ INTELLETTIVE CREATIVE</strong>. Tutti i diritti riservati.
+          </p>
 
           <div className="pt-2.5 border-t border-slate-100 flex justify-center">
             <button
@@ -446,7 +455,7 @@ export default function App() {
           <div className="bg-white rounded-[2rem] border border-slate-200 shadow-2xl max-w-2xl w-full max-h-[85vh] flex flex-col p-6 space-y-4 animate-in fade-in zoom-in-95 duration-150">
             <div className="flex items-start justify-between">
               <div className="space-y-1">
-                <span className="text-[10px] font-bold text-blue-600 bg-blue-50 px-2.5 py-1 rounded-full uppercase tracking-wider font-mono">
+                <span className="text-[10px] font-bold text-slate-800 bg-slate-100 px-2.5 py-1 rounded-full uppercase tracking-wider font-mono border border-slate-200">
                   Preservazione Digitale Conforme
                 </span>
                 <h3 className="text-lg font-bold text-slate-950 font-display">
@@ -475,6 +484,26 @@ export default function App() {
             </div>
 
             <div className="flex flex-col sm:flex-row items-center justify-end gap-2.5 pt-2 border-t border-slate-100">
+              <button
+                onClick={() => {
+                  const blob = new Blob([generatedXmlText], { type: 'application/octet-stream;charset=utf-8;' });
+                  const url = URL.createObjectURL(blob);
+                  const link = document.createElement("a");
+                  link.href = url;
+                  link.download = "humanahub_aic_entire_portal.xml";
+                  link.style.display = 'none';
+                  document.body.appendChild(link);
+                  link.click();
+                  setTimeout(() => {
+                    document.body.removeChild(link);
+                    URL.revokeObjectURL(url);
+                  }, 100);
+                }}
+                className="w-full sm:w-auto px-5 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-full text-xs transition-all flex items-center justify-center gap-1.5 cursor-pointer shadow-xs"
+              >
+                <span>📥 SCARICA FILE XML</span>
+              </button>
+
               <button
                 onClick={() => {
                   navigator.clipboard.writeText(generatedXmlText);

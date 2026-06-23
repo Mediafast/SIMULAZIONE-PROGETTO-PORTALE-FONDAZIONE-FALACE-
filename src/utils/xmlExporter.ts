@@ -155,13 +155,16 @@ export function generateXMLContent(data: XMLData): string {
 
 export function triggerXMLDownload(data: XMLData) {
   const xmlContent = generateXMLContent(data);
-  const blob = new Blob([xmlContent], { type: 'application/xml;charset=utf-8;' });
+  const blob = new Blob([xmlContent], { type: 'application/octet-stream;charset=utf-8;' });
   const url = URL.createObjectURL(blob);
   const link = document.createElement("a");
-  link.setAttribute("href", url);
-  link.setAttribute("download", "humanahub_aic_entire_portal.xml");
-  link.style.visibility = 'hidden';
+  link.href = url;
+  link.download = "humanahub_aic_entire_portal.xml";
+  link.style.display = 'none';
   document.body.appendChild(link);
   link.click();
-  document.body.removeChild(link);
+  setTimeout(() => {
+    document.body.removeChild(link);
+    URL.revokeObjectURL(url);
+  }, 100);
 }

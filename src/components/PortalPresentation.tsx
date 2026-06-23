@@ -261,26 +261,26 @@ export default function PortalPresentation() {
         </div>
 
         {/* STATUTO HEADER */}
-        <div className="bg-slate-900 text-white rounded-[2.5rem] p-6 sm:p-10 border border-slate-800 shadow-xl space-y-6 text-left relative overflow-hidden">
-          <div className="absolute top-0 right-0 w-64 h-64 bg-amber-500/10 rounded-full blur-3xl pointer-events-none" />
+        <div className="bg-gradient-to-r from-blue-700 to-blue-600 text-white rounded-[2.5rem] p-6 sm:p-10 border border-blue-500 shadow-xl space-y-6 text-left relative overflow-hidden">
+          <div className="absolute top-0 right-0 w-64 h-64 bg-white/10 rounded-full blur-3xl pointer-events-none" />
           
           <div className="space-y-2">
-            <span className="text-amber-400 text-xs font-mono font-black tracking-widest uppercase block">
+            <span className="text-blue-100 text-xs font-mono font-black tracking-widest uppercase block">
               ALLEGATO «A» ALL'ATTO COSTITUTIVO 2026
             </span>
             <h2 className="text-2xl sm:text-3xl font-display font-medium text-white tracking-wide font-black">
               FONDAZIONE FALACE delle Attività Intellettive Creative
             </h2>
-            <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 pt-2 text-[10px] sm:text-xs font-mono text-slate-400">
-              <span className="text-amber-400 font-bold">Fondatore Unico: Dott. Luca Falace</span>
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 pt-2 text-[10px] sm:text-xs font-mono text-blue-100">
+              <span className="text-white font-bold">Fondatore Unico: Dott. Luca Falace</span>
               <span>•</span>
               <span>ANNO COSTITUTIVO: 2026</span>
               <span>•</span>
-              <span className="bg-slate-800 text-slate-300 px-2 py-0.5 rounded border border-slate-700">Versione Integrale Atto</span>
+              <span className="bg-blue-800 text-white px-2 py-0.5 rounded border border-blue-500">Versione Integrale Atto</span>
             </div>
           </div>
 
-          <div className="border-t border-slate-800 pt-4 text-[10px] sm:text-xs font-mono text-slate-400 leading-relaxed">
+          <div className="border-t border-blue-500 pt-4 text-[10px] sm:text-xs font-mono text-blue-100 leading-relaxed">
             © Luca Falace 2005–2026 · SIAE · MiC · CERN Zenodo · OLAF · MAXXI · Discoteca di Stato della Repubblica Italiana
           </div>
         </div>
@@ -473,7 +473,7 @@ export default function PortalPresentation() {
               {COMPONENT_SECTIONS.map((section) => (
                 <div key={section.code} className="p-4 bg-slate-50 border border-slate-250/60 rounded-2xl space-y-2 text-left flex flex-col justify-between">
                   <div className="flex items-center gap-2 border-b border-slate-200/50 pb-2">
-                    <span className="w-5 h-5 rounded-md bg-slate-900 text-white font-mono font-bold flex items-center justify-center text-[10px] shadow-xs">
+                    <span className="w-5 h-5 rounded-md bg-blue-600 text-white font-mono font-bold flex items-center justify-center text-[10px] shadow-xs">
                       {section.code}
                     </span>
                     <span className="text-[11px] font-bold text-slate-800 uppercase tracking-wide leading-tight">
@@ -532,7 +532,7 @@ export default function PortalPresentation() {
                 onClick={() => setSelectedCategory(c)}
                 className={`px-2.5 py-1 text-[10px] font-bold rounded-lg transition-all border cursor-pointer ${
                   selectedCategory === c 
-                    ? 'bg-slate-900 text-white border-slate-900 shadow-sm' 
+                    ? 'bg-blue-600 text-white border-blue-600 shadow-sm' 
                     : 'bg-slate-50 text-slate-650 border-slate-200 hover:bg-slate-100'
                 }`}
               >
@@ -569,9 +569,9 @@ export default function PortalPresentation() {
             ))}
             
             {filteredCourses.length > 16 && (
-              <div className="p-4 bg-slate-900 text-white rounded-xl flex flex-col items-center justify-center text-center space-y-1 block border border-slate-800">
-                <span className="text-amber-400 text-lg font-bold">+{filteredCourses.length - 16} Corsi</span>
-                <span className="text-[9px] text-slate-400 font-mono">Usa la barra di ricerca o i filtri in alto per sfogliare il catalogo completo dei 40 corsi didattici ufficiali.</span>
+              <div className="p-4 bg-blue-600 text-white rounded-xl flex flex-col items-center justify-center text-center space-y-1 block border border-blue-500">
+                <span className="text-white text-lg font-bold">+{filteredCourses.length - 16} Corsi</span>
+                <span className="text-[9px] text-blue-100 font-mono">Usa la barra di ricerca o i filtri in alto per sfogliare il catalogo completo dei 40 corsi didattici ufficiali.</span>
               </div>
             )}
           </div>

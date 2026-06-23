@@ -398,10 +398,10 @@ export default function DipartimentiAIC() {
           Laboratorio Interattivo delle Arti & Scienze
         </span>
         <h1 className="text-3xl sm:text-4xl font-display font-medium text-slate-900 tracking-tight font-black leading-tight">
-          Sviluppo Pratico delle 8 Sezioni Statutarie
+          Esempio di Alcune Categorie delle Sezioni Statutarie
         </h1>
         <p className="text-slate-500 max-w-2xl mx-auto text-sm leading-relaxed font-sans">
-          Scopri le otto divisioni delle Attività Intellettive Creative (AIC) della Fondazione Falace. Utilizza i simulatori integrati, il sintetizzatore audio, i piani termofisici ed i moduli di certificazione temporale.
+          Scopri alcuni esempi di categorie delle Attività Intellettive Creative (AIC) della Fondazione Falace. Utilizza i simulatori integrati, il sintetizzatore audio, i piani termofisici ed i moduli di certificazione temporale.
         </p>
       </div>
 

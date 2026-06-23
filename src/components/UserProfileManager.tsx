@@ -382,18 +382,18 @@ export default function UserProfileManager({ onSessionChanged, onClose }: UserPr
   return (
     <div className="bg-white rounded-3xl border border-slate-200 shadow-xl overflow-hidden max-w-4xl w-full mx-auto" id="user-management-center">
       {/* Visual Elegant Header */}
-      <div className="bg-gradient-to-r from-slate-900 to-slate-800 p-6 text-white relative">
+      <div className="bg-gradient-to-r from-blue-700 to-blue-600 p-6 text-white relative" id="user-management-header">
         <div className="flex items-center justify-between">
           <div className="space-y-1">
             <div className="flex items-center gap-2">
-              <span className="p-1.5 bg-blue-500 text-white rounded-lg text-xs flex items-center justify-center">
+              <span className="p-1.5 bg-blue-800 text-white rounded-lg text-xs flex items-center justify-center">
                 <Shield size={16} />
               </span>
               <h2 className="text-sm font-mono uppercase tracking-wider font-bold">
                 Sistema Gestione Account di Rete
               </h2>
             </div>
-            <p className="text-xs text-slate-300 font-sans">
+            <p className="text-xs text-blue-100 font-sans">
               Archivio accademico internazionale centralizzato AIC.
             </p>
           </div>
@@ -408,7 +408,7 @@ export default function UserProfileManager({ onSessionChanged, onClose }: UserPr
         </div>
 
         {/* Dynamic scale counter representing physical performance */}
-        <div className="absolute right-6 bottom-4 flex items-center gap-1.5 bg-slate-800/80 border border-slate-700/80 px-2.5 py-1 rounded-full text-[9px] font-mono text-slate-350">
+        <div className="absolute right-6 bottom-4 flex items-center gap-1.5 bg-blue-800/80 border border-blue-750 px-2.5 py-1 rounded-full text-[9px] font-mono text-white">
           <Database size={10} className="text-emerald-400" />
           <span>Indice Iscritti:</span>
           <span className="font-bold text-emerald-400">
@@ -527,7 +527,7 @@ export default function UserProfileManager({ onSessionChanged, onClose }: UserPr
 
                 <button
                   type="submit"
-                  className="w-full py-2.5 bg-slate-900 hover:bg-black text-white font-mono font-bold uppercase tracking-wider text-xs rounded-xl transition-all shadow-xs shrink-0 flex items-center justify-center gap-2"
+                  className="w-full py-2.5 bg-blue-600 hover:bg-blue-700 text-white font-mono font-bold uppercase tracking-wider text-xs rounded-xl transition-all shadow-xs shrink-0 flex items-center justify-center gap-2"
                 >
                   <Fingerprint size={14} /> Autentica Credenziali
                 </button>
@@ -556,7 +556,7 @@ export default function UserProfileManager({ onSessionChanged, onClose }: UserPr
                       <div className="font-bold text-slate-800 truncate leading-none mb-1">{user.fullName}</div>
                       <div className="text-[9px] text-slate-500 truncate leading-none">{user.specialization}</div>
                     </div>
-                    <span className="text-[9px] bg-blue-50 text-blue-600 px-1.5 py-0.5 rounded font-bold uppercase">Carica</span>
+                    <span className="text-[9px] bg-slate-100 text-slate-700 px-1.5 py-0.5 rounded font-bold uppercase border border-slate-200">Carica</span>
                   </button>
                 ))}
               </div>
@@ -797,9 +797,9 @@ export default function UserProfileManager({ onSessionChanged, onClose }: UserPr
                   <img 
                     src={editForm.avatarUrl} 
                     alt="Current Avatar" 
-                    className="w-16 h-16 rounded-full object-cover border-2 border-slate-900"
+                    className="w-16 h-16 rounded-full object-cover border-2 border-blue-600"
                   />
-                  <label className="absolute -bottom-1 -right-1 cursor-pointer bg-slate-900 border border-slate-700 text-white p-1 rounded-full text-[8px] hover:bg-black">
+                  <label className="absolute -bottom-1 -right-1 cursor-pointer bg-blue-600 border border-blue-500 text-white p-1 rounded-full text-[8px] hover:bg-blue-700">
                     <Edit3 size={10} />
                     <input type="file" accept="image/*" onChange={handleSimulatedAvatarFile} className="hidden" />
                   </label>
@@ -952,8 +952,8 @@ export default function UserProfileManager({ onSessionChanged, onClose }: UserPr
                     </div>
                   </>
                 ) : (
-                  <div className="p-3 bg-blue-50/50 border border-slate-150 rounded-xl space-y-1">
-                    <span className="font-mono font-bold text-[9px] text-blue-600 block">SUPPORTING MEMBER IN ALL SECTIONS</span>
+                  <div className="p-3 bg-slate-100/70 border border-slate-200 rounded-xl space-y-1">
+                    <span className="font-mono font-bold text-[9px] text-slate-700 block">SUPPORTING MEMBER IN ALL SECTIONS</span>
                     <p className="text-[11px] text-slate-655 leading-relaxed font-sans">
                       Come visitatore sostenitore, hai accesso istantaneo alle sale museali e ai canali di commento per visionare capolavori.
                     </p>
@@ -975,7 +975,7 @@ export default function UserProfileManager({ onSessionChanged, onClose }: UserPr
             <div className="pt-2 border-t border-slate-100 flex justify-end">
               <button
                 type="submit"
-                className="px-5 py-2.5 bg-slate-900 border border-slate-850 hover:bg-black text-white font-mono font-bold uppercase tracking-wider text-xs rounded-xl transition-all shadow-xs flex items-center gap-2"
+                className="px-5 py-2.5 bg-blue-600 border border-blue-500 hover:bg-blue-700 text-white font-mono font-bold uppercase tracking-wider text-xs rounded-xl transition-all shadow-xs flex items-center gap-2"
               >
                 <Save size={14} /> Salva Modifiche Profilo
               </button>
@@ -994,7 +994,7 @@ export default function UserProfileManager({ onSessionChanged, onClose }: UserPr
                 </p>
               </div>
 
-              <span className="px-2.5 py-1 rounded-full bg-blue-50 text-blue-700 font-mono text-[9px] font-bold">
+              <span className="px-2.5 py-1 rounded-full bg-slate-100 text-slate-700 border border-slate-200 font-mono text-[9px] font-bold">
                 {registeredUsers.length} Membri Attivi
               </span>
             </div>

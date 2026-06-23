@@ -293,7 +293,7 @@ export default function PoloMuseale() {
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-100 pb-4">
           <div>
             <h3 className="text-xs font-mono font-bold text-slate-400 uppercase tracking-widest leading-none">Classificazione Cataloghi</h3>
-            <span className="text-sm font-display font-medium text-slate-900 block mt-1 font-bold">Filtra per Categoria Culturale A-H</span>
+            <span className="text-sm font-display font-medium text-slate-900 block mt-1 font-bold">Filtra per Esempi di Categorie (A-H)</span>
           </div>
           
           {/* Action trigger button */}

@@ -224,8 +224,18 @@ export default function CopyrightDeposit() {
         <h2 className="text-3xl font-display font-medium text-slate-900 tracking-tight mt-3 font-bold">
           HUMANA HUB AIC - Servizi, Certificazioni e Bandi
         </h2>
-        <p className="text-slate-600 max-w-xl mx-auto mt-2 text-sm leading-relaxed font-sans">
+        <p className="text-slate-650 max-w-xl mx-auto mt-2 text-sm leading-relaxed font-sans">
           Il braccio operativo internazionale della <strong>Fondazione Falace delle AIC</strong> dedicato alla tutela, certificazione a data certa e identificazione di fondi pubblici/europei.
+        </p>
+      </div>
+
+      {/* Simulation Disclaimer Banner */}
+      <div className="max-w-4xl mx-auto p-4 bg-blue-50 border border-blue-250 rounded-2xl text-center space-y-1" id="copyright-simulation-disclaimer">
+        <span className="inline-block px-2.5 py-0.5 bg-blue-600 text-white rounded text-[10px] font-mono uppercase tracking-wider font-black">
+          MODELLO DIMOSTRATIVO SIMULATO
+        </span>
+        <p className="text-xs text-blue-800 leading-relaxed font-sans">
+          <strong>HUMANA HUB AIC: MODELLO DIMOSTRATIVO PER LA PUBBLICAZIONE, DATAZIONE CERTA E TUTELA DELLE ATTIVITÀ INTELLETTIVE CREATIVE (AIC) DELLA FONDAZIONE FALACE. TUTTI I PROFILI, SERVIZI E BANDI PRESENTI SONO SIMULAZIONI FUNZIONALI A SCOPO ESEMPLIFICATIVO E NON RAPPRESENTANO SERVIZI LEGALI, AMMINISTRATIVI O FINANZIARI CONTRATTUALMENTE REALI.</strong>
         </p>
       </div>
 
@@ -319,7 +329,7 @@ export default function CopyrightDeposit() {
                     onClick={() => { setSelectedPlan('accessi'); setPaymentComplete(false); }}
                     className={`p-4 rounded-2xl border transition-all cursor-pointer flex justify-between items-center ${
                       selectedPlan === 'accessi' 
-                        ? 'border-blue-500 bg-blue-50/50' 
+                        ? 'border-slate-400 bg-slate-100' 
                         : 'border-slate-200 hover:border-slate-300 bg-slate-50/40'
                     }`}
                   >
@@ -457,7 +467,7 @@ export default function CopyrightDeposit() {
 
                     <button
                       type="submit"
-                      className="w-full py-2 bg-slate-900 text-white hover:bg-slate-800 transition-colors font-bold rounded-xl"
+                      className="w-full py-2 bg-blue-600 text-white hover:bg-blue-700 transition-colors font-bold rounded-xl"
                     >
                       Invia Contributo Sicuro No-Profit
                     </button>
@@ -650,8 +660,8 @@ export default function CopyrightDeposit() {
                     </span>
                   </div>
 
-                  <div className="mt-3 p-3 bg-blue-10/50 rounded-xl border border-blue-50/50 text-[11px] flex gap-2 items-center text-blue-900">
-                    <Shield size={12} className="text-blue-600 flex-shrink-0" />
+                  <div className="mt-3 p-3 bg-slate-100 rounded-xl border border-slate-200 text-[11px] flex gap-2 items-center text-slate-800">
+                    <Shield size={12} className="text-slate-600 flex-shrink-0" />
                     <span className="font-sans leading-none">{grantStatusMessage.approvazioneLegale}</span>
                   </div>
                 </div>

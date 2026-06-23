@@ -307,8 +307,8 @@ export default function CoreEthics() {
                   La Fondazione ha per scopo quello di attuare iniziative del più alto interesse sociale inerenti il «Pensiero Creativo Intellettivo ed Intellettuale», in tutte le sue forme al fine di esaltare le attività intellettuali artistiche tutelabili con il diritto d'autore, la proprietà intellettuale ed industriale, comprendente anche idee innovative brevettabili. 
                 </p>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
-                  <div className="p-4 rounded-xl bg-blue-50 border border-blue-100 text-xs text-blue-900">
-                    <span className="font-bold block uppercase text-[10px] tracking-wide text-blue-750 mb-1">Ambiti e Formazione</span>
+                  <div className="p-4 rounded-xl bg-slate-100 border border-slate-200 text-xs text-slate-800">
+                    <span className="font-bold block uppercase text-[10px] tracking-wide text-slate-700 mb-1">Ambiti e Formazione</span>
                     Inerenti principalmente i settori delle Arti e delle Scienze. Le attività creative vertono su formazione didattica, ricreativa, riabilitativa, formativa, nella conservazione e tutela.
                   </div>
                   <div className="p-4 rounded-xl bg-yellow-50 border border-yellow-105 text-xs text-yellow-905">
@@ -421,7 +421,7 @@ export default function CoreEthics() {
                     <div key={course.id} className="bg-white border border-slate-200 p-4 rounded-2xl shadow-3xs hover:border-blue-400 transition-all text-left flex flex-col justify-between space-y-2 font-sans">
                       <div className="space-y-1.5">
                         <div className="flex items-center justify-between">
-                          <span className="text-[8.5px] font-mono bg-blue-50 text-blue-600 px-1.5 py-0.5 rounded font-bold uppercase transition-transform">
+                          <span className="text-[8.5px] font-mono bg-slate-100 text-slate-700 border border-slate-200 px-1.5 py-0.5 rounded font-bold uppercase transition-transform">
                             {course.cat}
                           </span>
                           <span className="text-[9px] text-slate-400 font-mono font-bold">

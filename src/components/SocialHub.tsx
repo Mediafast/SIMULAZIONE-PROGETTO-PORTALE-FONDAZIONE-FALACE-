@@ -976,7 +976,7 @@ export default function SocialHub({ onGoToDeposit }: SocialHubProps) {
           <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 border-b border-slate-200 pb-5">
             <div className="space-y-1.5">
               <div className="flex flex-col gap-1.5">
-                <div className="inline-flex items-center gap-1.5 px-3 py-1 bg-slate-100 border border-slate-200 text-[9px] sm:text-[10px] font-mono tracking-widest uppercase rounded-full font-bold text-slate-800 self-start">
+                <div className="inline-flex items-center gap-2 px-5 py-2.5 bg-slate-100 border border-slate-300 text-base sm:text-lg lg:text-xl font-display uppercase rounded-2xl font-black text-slate-900 self-start tracking-wide shadow-xs mb-1" id="prominent-simulation-banner">
                   🏛️ PROGETTO SIMULATIVO DEL PORTALE DELLA FONDAZIONE FALACE
                 </div>
                 <div className="text-[10px] font-mono text-slate-500 uppercase tracking-wider pl-1 font-semibold">
@@ -986,6 +986,9 @@ export default function SocialHub({ onGoToDeposit }: SocialHubProps) {
               <h1 className="text-xl sm:text-2xl lg:text-3xl font-display font-black tracking-tight leading-tight text-slate-950">
                 Humana Hub AIC: Dove l'Arte incontra la Scienza
               </h1>
+              <p className="text-xs text-slate-900 bg-slate-100 border border-slate-200 p-4 rounded-2xl font-bold leading-relaxed mt-2" id="humana-hub-onboarding-disclaimer">
+                HUMANA HUB AIC: MODELLO DIMOSTRATIVO PER LA PUBBLICAZIONE, DATAZIONE CERTA E TUTELA DELLE ATTIVITÀ INTELLETTIVE CREATIVE (AIC) DELLA FONDAZIONE FALACE. TUTTI I PROFILI E LE OPERE PRESENTI SONO SIMULAZIONI FUNZIONALI A SCOPO ESEMPLIFICATIVO.
+              </p>
             </div>
             {onGoToDeposit && (
               <button 
@@ -1396,7 +1399,7 @@ export default function SocialHub({ onGoToDeposit }: SocialHubProps) {
               {/* Sections Shortcuts & Filters */}
               <div className="bg-white border border-slate-200 p-5 rounded-2xl shadow-xs space-y-3">
                 <h4 className="text-xs font-display font-bold text-slate-900 uppercase tracking-wider flex items-center gap-1.5 pb-1.5 border-b border-slate-100">
-                  <Layers className="text-blue-600" size={14} /> Sezioni Accademiche
+                  <Layers className="text-blue-600" size={14} /> Alcune Categorie di Esempio
                 </h4>
                 <div className="space-y-1 max-h-[300px] overflow-y-auto no-scrollbar pt-1">
                   <button
@@ -2381,7 +2384,7 @@ export default function SocialHub({ onGoToDeposit }: SocialHubProps) {
       {/* Shared structured grid on the 8 sections */}
       <div className="bg-white border border-slate-200 p-6 rounded-[2rem] shadow-xs max-w-5xl mx-auto space-y-4">
         <h3 className="text-sm font-display font-bold text-slate-900 uppercase tracking-widest flex items-center gap-2">
-          <Layers className="text-blue-600" size={17} /> I Lineamenti d'Integrazione delle 8 Sezioni (A-H)
+          <Layers className="text-blue-600" size={17} /> Esempio di Alcune Categorie delle Sezioni (A-H)
         </h3>
         <p className="text-xs text-slate-600 leading-normal font-sans">
           Ogni utente che si iscrive viene assegnato a un coordinamento specifico. Può presentare opere inedite esagonali, brevetti tecnologici raccordati all'Eco-Thermodynamic Suit o saggi scientifici per contribuire all'unione internazionale del sapere umano sostenuto dalla Fondazione Falace delle AIC.
@@ -2389,7 +2392,6 @@ export default function SocialHub({ onGoToDeposit }: SocialHubProps) {
         <div className="grid grid-cols-1 md:grid-cols-4 gap-4 pt-1">
           {SECTION_LITERALS.map(s => (
             <div key={s.id} className="p-3 bg-slate-50 rounded-2xl border border-slate-105 space-y-1 text-left">
-              <span className="font-mono text-[9px] text-blue-600 font-bold block">{s.hemisphere === 'Destro' ? 'EMISFERO DESTRO' : 'EMISFERO SINISTRO'}</span>
               <span className="text-xs text-slate-900 font-bold font-display block">{s.title}</span>
               <p className="text-[9px] text-slate-500 leading-tight font-sans">{s.desc}</p>
             </div>
