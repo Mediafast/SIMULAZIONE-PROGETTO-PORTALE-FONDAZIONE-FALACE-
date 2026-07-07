@@ -10,6 +10,8 @@ import {
   ExternalLink, UserCheck, Check, Database, Users, Fingerprint
 } from 'lucide-react';
 import { SECTION_LITERALS, SUBSECTION_LITERALS } from './SocialHub';
+// @ts-ignore
+import lucaFalaceAvatar from "../assets/images/luca_falace_uploaded.jpg";
 
 // Default avatars list to give a polished selection experience
 const AVATARS = [
@@ -17,7 +19,7 @@ const AVATARS = [
   "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=150&q=80",
   "https://images.unsplash.com/photo-1570295999919-56ceb5ecca61?auto=format&fit=crop&w=150&q=80",
   "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=150&q=80",
-  "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=150&q=80",
+  lucaFalaceAvatar,
   "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&w=150&q=80"
 ];
 
@@ -29,7 +31,7 @@ const SEED_USERS = [
     email: "sincronismocreativo@gmail.com",
     selectedSection: "A",
     selectedSubsection: "A1",
-    avatarUrl: "https://images.unsplash.com/photo-1570295999919-56ceb5ecca61?auto=format&fit=crop&w=150&q=80",
+    avatarUrl: lucaFalaceAvatar,
     biography: "Professore e teorico del Sincronismo Creativo nell'Arte Universale.",
     specialization: "Pittura Circolare e Sferica",
     phoneNumber: "+39 333 445 5666",
@@ -74,7 +76,23 @@ export default function UserProfileManager({ onSessionChanged, onClose }: UserPr
     const saved = localStorage.getItem('aic_registered_users_db');
     if (saved) {
       try {
-        return JSON.parse(saved);
+        const parsed = JSON.parse(saved);
+        // Force update Luca Falace's avatar
+        let updated = false;
+        const mapped = parsed.map((u: any) => {
+          const isLuca = u.email === "sincronismocreativo@gmail.com" || 
+                         u.email === "dr.lucafalace@gmail.com" || 
+                         (u.fullName && (u.fullName.toLowerCase() === "luca falace" || u.fullName.toLowerCase() === "dott. luca falace"));
+          if (isLuca && u.avatarUrl !== lucaFalaceAvatar) {
+            updated = true;
+            return { ...u, avatarUrl: lucaFalaceAvatar };
+          }
+          return u;
+        });
+        if (updated) {
+          localStorage.setItem('aic_registered_users_db', JSON.stringify(mapped));
+        }
+        return mapped;
       } catch (e) {}
     }
     // Set seed users if none exist
@@ -87,7 +105,17 @@ export default function UserProfileManager({ onSessionChanged, onClose }: UserPr
     const savedAut = localStorage.getItem('aic_social_user');
     const savedVis = localStorage.getItem('aic_visitor_pass');
     if (savedAut) {
-      try { return { ...JSON.parse(savedAut), type: 'autore' }; } catch(e){}
+      try {
+        const user = JSON.parse(savedAut);
+        const isLuca = user.email === "sincronismocreativo@gmail.com" || 
+                       user.email === "dr.lucafalace@gmail.com" || 
+                       (user.fullName && (user.fullName.toLowerCase() === "luca falace" || user.fullName.toLowerCase() === "dott. luca falace"));
+        if (isLuca) {
+          user.avatarUrl = lucaFalaceAvatar;
+          localStorage.setItem('aic_social_user', JSON.stringify(user));
+        }
+        return { ...user, type: 'autore' };
+      } catch(e){}
     } else if (savedVis) {
       try { return { ...JSON.parse(savedVis), type: 'visitatore' }; } catch(e){}
     }
@@ -330,26 +358,25 @@ export default function UserProfileManager({ onSessionChanged, onClose }: UserPr
     setTimeout(() => setUpdateSuccess(null), 3000);
   };
 
-  // Simulating custom avatar file selection
+  // Custom avatar file selection using FileReader for actual uploaded images
   const handleSimulatedAvatarFile = (e: React.ChangeEvent<HTMLInputElement>) => {
     if (e.target.files && e.target.files.length > 0) {
       setIsUploading(true);
-      setTimeout(() => {
-        // Map to random avatar or a stunning unsplash portrait 
-        const randomAvatars = [
-          "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=150&q=80",
-          "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=150&q=80",
-          "https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=150&q=80"
-        ];
-        const selected = randomAvatars[Math.floor(Math.random() * randomAvatars.length)];
-        
+      const file = e.target.files[0];
+      const reader = new FileReader();
+      reader.onload = () => {
+        const base64Data = reader.result as string;
         if (activeTab === 'register') {
-          setRegisterForm({ ...registerForm, avatarUrl: selected });
+          setRegisterForm({ ...registerForm, avatarUrl: base64Data });
         } else if (editForm) {
-          setEditForm({ ...editForm, avatarUrl: selected });
+          setEditForm({ ...editForm, avatarUrl: base64Data });
         }
         setIsUploading(false);
-      }, 800);
+      };
+      reader.onerror = () => {
+        setIsUploading(false);
+      };
+      reader.readAsDataURL(file);
     }
   };
 

@@ -31,6 +31,8 @@ import {
   ExternalLink,
   Award
 } from 'lucide-react';
+// @ts-ignore
+import lucaFalaceAvatar from "../assets/images/luca_falace_uploaded.jpg";
 
 interface SocialPost {
   id: string;
@@ -182,7 +184,7 @@ export const INITIAL_CREATORS: CreatorProfile[] = [
     fullName: "Dott. Luca Falace",
     username: "lucafalace",
     category: "Storico dell'arte & Inventore d'Ingegno",
-    avatarUrl: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=150&q=80",
+    avatarUrl: lucaFalaceAvatar,
     followers: "52.4K",
     followersRaw: 52400,
     following: "482",
@@ -196,7 +198,7 @@ export const INITIAL_CREATORS: CreatorProfile[] = [
         id: "lucaf-p1",
         title: "L'Origine Celeste - Dipinto Sferico",
         author: "Dott. Luca Falace",
-        avatarUrl: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=150&q=80",
+        avatarUrl: lucaFalaceAvatar,
         section: "A",
         sectionName: "A) Arte Bidimensionale",
         technique: "Olio circolare su tela fine senza spigoli",
@@ -215,7 +217,7 @@ export const INITIAL_CREATORS: CreatorProfile[] = [
         id: "lucaf-p2",
         title: "Geniusom - Studio d'Ingegno",
         author: "Dott. Luca Falace",
-        avatarUrl: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=150&q=80",
+        avatarUrl: lucaFalaceAvatar,
         section: "H",
         sectionName: "H) Filosofia e Benessere",
         technique: "Teoria Empirica di Sincronismo Olistico",
@@ -233,7 +235,7 @@ export const INITIAL_CREATORS: CreatorProfile[] = [
         id: "lucaf-p3",
         title: "Brevetti Termodinamici Internazionali",
         author: "Dott. Luca Falace",
-        avatarUrl: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=150&q=80",
+        avatarUrl: lucaFalaceAvatar,
         section: "C",
         sectionName: "C) Design & Architettura",
         technique: "Integrazione d'Arte e Bioarchitettura",
@@ -454,9 +456,19 @@ export default function SocialHub({ onGoToDeposit }: SocialHubProps) {
     const savedVis = localStorage.getItem('aic_visitor_pass');
     
     if (savedArt) {
-      return { ...JSON.parse(savedArt), type: 'autore' };
+      try {
+        const user = JSON.parse(savedArt);
+        const isLuca = user.email === "sincronismocreativo@gmail.com" || 
+                       user.email === "dr.lucafalace@gmail.com" || 
+                       (user.fullName && (user.fullName.toLowerCase() === "luca falace" || user.fullName.toLowerCase() === "dott. luca falace"));
+        if (isLuca) {
+          user.avatarUrl = lucaFalaceAvatar;
+          localStorage.setItem('aic_social_user', JSON.stringify(user));
+        }
+        return { ...user, type: 'autore' };
+      } catch (e) {}
     } else if (savedVis) {
-      return { ...JSON.parse(savedVis), type: 'visitatore' };
+      try { return { ...JSON.parse(savedVis), type: 'visitatore' }; } catch(e){}
     }
     
     return {
@@ -828,9 +840,9 @@ export default function SocialHub({ onGoToDeposit }: SocialHubProps) {
   const tickerRef = React.useRef<HTMLDivElement>(null);
 
   // Alternate Art and Science posts for the profile activity scrolling row
-  const getAlternatingActivityFeed = (): SocialPost[] => {
-    const artPosts = posts.filter(p => ['A', 'B', 'E', 'F'].includes(p.section));
-    const sciPosts = posts.filter(p => ['C', 'D', 'G', 'H'].includes(p.section));
+  const getAlternatingActivityFeed = (syncedPosts: SocialPost[]): SocialPost[] => {
+    const artPosts = syncedPosts.filter(p => ['A', 'B', 'E', 'F'].includes(p.section));
+    const sciPosts = syncedPosts.filter(p => ['C', 'D', 'G', 'H'].includes(p.section));
     
     const alternated: SocialPost[] = [];
     const maxLen = Math.max(artPosts.length, sciPosts.length);
@@ -845,8 +857,6 @@ export default function SocialHub({ onGoToDeposit }: SocialHubProps) {
     return alternated;
   };
   
-  const tickerPosts = getAlternatingActivityFeed();
-
   const scrollTicker = (direction: 'left' | 'right') => {
     if (tickerRef.current) {
       const scrollAmount = 300;
@@ -856,21 +866,6 @@ export default function SocialHub({ onGoToDeposit }: SocialHubProps) {
       });
     }
   };
-
-  const filteredPosts = posts.filter(p => {
-    // Filter posts according to active tab (instagram = Arte, facebook = Scienza)
-    const isArt = ['A', 'B', 'E', 'F'].includes(p.section);
-    const belongsToTab = activeArchitecture === 'instagram' ? isArt : !isArt;
-    
-    const matchesSection = selectedSection === 'ALL' || p.section === selectedSection;
-    const matchesSearch = p.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-                          p.author.toLowerCase().includes(searchQuery.toLowerCase()) ||
-                          p.description.toLowerCase().includes(searchQuery.toLowerCase()) ||
-                          p.technique.toLowerCase().includes(searchQuery.toLowerCase());
-    return belongsToTab && matchesSection && matchesSearch;
-  });
-
-  const activeSecObj = SECTION_LITERALS.find(s => s.id === selectedSection);
 
   // Compute creators list dynamically including currently registered author
   const getCreatorsWithCustomAuthor = (): CreatorProfile[] => {
@@ -907,7 +902,80 @@ export default function SocialHub({ onGoToDeposit }: SocialHubProps) {
     return list;
   };
 
-  const allCreators = getCreatorsWithCustomAuthor();
+  // Dynamically synchronize all creator and post avatars with the registered users database in real-time
+  const getSyncedData = () => {
+    const rawCreators = getCreatorsWithCustomAuthor();
+    let savedDb: any[] = [];
+    try {
+      const dbStr = localStorage.getItem('aic_registered_users_db');
+      if (dbStr) savedDb = JSON.parse(dbStr);
+    } catch (e) {}
+
+    // Find custom avatar for Luca Falace
+    const customLucaAvatar = lucaFalaceAvatar;
+
+    const syncedCreators = rawCreators.map(c => {
+      let avatar = c.avatarUrl;
+      const isLuca = c.id === "lucafalace" || c.fullName.toLowerCase() === "luca falace" || c.fullName.toLowerCase() === "dott. luca falace";
+      if (isLuca) {
+        avatar = customLucaAvatar;
+      } else {
+        const match = savedDb.find((u: any) => u.fullName.toLowerCase() === c.fullName.toLowerCase());
+        if (match && match.avatarUrl) avatar = match.avatarUrl;
+      }
+
+      const syncedCreatorPosts = c.posts.map(p => {
+        let postAv = p.avatarUrl;
+        const isPostLuca = p.author === "Dott. Luca Falace" || p.author === "Luca Falace";
+        if (isPostLuca && customLucaAvatar) {
+          postAv = customLucaAvatar;
+        } else {
+          const match = savedDb.find((u: any) => u.fullName.toLowerCase() === p.author.toLowerCase());
+          if (match && match.avatarUrl) postAv = match.avatarUrl;
+        }
+        return { ...p, avatarUrl: postAv };
+      });
+
+      return {
+        ...c,
+        avatarUrl: avatar,
+        posts: syncedCreatorPosts
+      };
+    });
+
+    const syncedGlobalPosts = posts.map(p => {
+      let postAv = p.avatarUrl;
+      const isPostLuca = p.author === "Dott. Luca Falace" || p.author === "Luca Falace";
+      if (isPostLuca && customLucaAvatar) {
+        postAv = customLucaAvatar;
+      } else {
+        const match = savedDb.find((u: any) => u.fullName.toLowerCase() === p.author.toLowerCase());
+        if (match && match.avatarUrl) postAv = match.avatarUrl;
+      }
+      return { ...p, avatarUrl: postAv };
+    });
+
+    return { syncedCreators, syncedGlobalPosts };
+  };
+
+  const { syncedCreators: allCreators, syncedGlobalPosts } = getSyncedData();
+  const tickerPosts = getAlternatingActivityFeed(syncedGlobalPosts);
+
+  const filteredPosts = syncedGlobalPosts.filter(p => {
+    // Filter posts according to active tab (instagram = Arte, facebook = Scienza)
+    const isArt = ['A', 'B', 'E', 'F'].includes(p.section);
+    const belongsToTab = activeArchitecture === 'instagram' ? isArt : !isArt;
+    
+    const matchesSection = selectedSection === 'ALL' || p.section === selectedSection;
+    const matchesSearch = p.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
+                          p.author.toLowerCase().includes(searchQuery.toLowerCase()) ||
+                          p.description.toLowerCase().includes(searchQuery.toLowerCase()) ||
+                          p.technique.toLowerCase().includes(searchQuery.toLowerCase());
+    return belongsToTab && matchesSection && matchesSearch;
+  });
+
+  const activeSecObj = SECTION_LITERALS.find(s => s.id === selectedSection);
+
   const activeCreator = allCreators.find(c => c.id === selectedCreatorId) || allCreators[0];
 
   // Filter creator's posts based on active tab to avoid mixing Art & Science
@@ -1788,7 +1856,7 @@ export default function SocialHub({ onGoToDeposit }: SocialHubProps) {
                     <div className="flex items-center gap-2">
                       <div className="relative">
                         <img 
-                          src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=150&q=80" 
+                          src={lucaFalaceAvatar} 
                           alt="Luca" 
                           className="w-6 h-6 rounded-full object-cover" 
                         />
